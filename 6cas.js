@@ -33,7 +33,7 @@ console.log(a, b);
 a = 3
 console.log(a, b);
 */
-const arr1 = [1, 5, 8];
+/*const arr1 = [1, 5, 8];
 const [a, b, c] = arr1;
 console.log(a);
 const arr2 = [50, 100, 200, 300, 400, 500];
@@ -43,7 +43,7 @@ console.log(Element, element2, ostanatiElementi);
 const mojObjekt = { produkt: "smoki", cena: 35};
 const {produkt, cena} = mojObjekt;
 console.log(produkt, cena);
-
+*/
 
 
 const studenti = [
@@ -78,3 +78,67 @@ console.log(nagradaStudenti);
 
 const zbirNaProsek = studenti.reduce((acc, s) => acc + s.prosek, 0).toFixed(1);
 console.log(zbirNaProsek);
+
+1 /////
+const studentiSkopje = studenti 
+.filter((s) => s.grad === "Skopje" && s.ime.endsWith("o") && s.prosek > 7)
+.sort((a, b) => a.ime.localeCompare(b.ime));
+console.log(studentiSkopje);
+2 /////
+const studentiNadDevetBezSkopje = studenti
+.filter((s) => s.prosek > 9 && s.grad !== "Skopje")
+.sort((a, b) => b.prosek - a.prosek);
+console.log(studentiNadDevetBezSkopje);
+3 /////
+const top3BezSkopje = studenti
+.filter((s) => s.prosek > 8 && s.grad !== "Skopje")
+.sort((a, b) => b.prosek - a.prosek)
+.slice(0, 3);
+console.log(top3BezSkopje);
+4 /////
+const triSoPetBukvi = studenti
+.filter((s) => s.ime.length === 5)
+.sort((a, b) => a.prosek - b.prosek)
+.slice(0, 3);
+console.log(triSoPetBukvi);
+5 /////
+const vkupenProsekKumanovo = studenti
+.filter((s) => s.grad === "Kumanovo")
+.reduce((acc, s) => acc + s.prosek, 0);
+console.log(vkupenProsekKumanovo);
+6 /////
+const vkupenProsekSite = studenti.reduce((acc, s) => acc + s.prosek, 0);
+const generalenProsek = Number((vkupenProsekSite / studenti.length).toFixed(2));
+console.log(generalenProsek);
+7 /////
+const studentiIGoran = [
+  ...studenti,
+  { ime: "Goran", prosek: 6.8, grad: "Delcevo" },
+];
+console.log(studentiIGoran);
+8 /////
+studenti.shift();
+console.log(studenti);
+9 /////
+const zgolemenProsekGradovi = studenti.map((s) => {
+  const eOdOhridIKumanovo = s.grad === "Ohrid" || s.grad === "Kumanovo";
+  return{
+    ...s,
+    prosek: eOdOhridIKumanovo ? s.prosek + 2 : s.prosek,
+  };
+});
+console.log(zgolemenProsekGradovi);
+10 /////
+const ohrigjaniITetovcani = studenti.filter(
+  (s) => s.grad === "Ohrid" || s.grad === "Tetovo"
+);
+const vkupenProsekOhridTetovo = ohrigjaniITetovcani.reduce(
+  (acc, s) => acc + s.prosek,
+  0
+);
+const prosekOhridTetovo = 
+ohrigjaniITetovcani.length > 0
+? Number((vkupenProsekOhridTetovo / ohrigjaniITetovcani.length).toFixed(2))
+: 0;
+console.log("Vkupen prosek", vkupenProsekOhridTetovo);
+console.log("Prosek", prosekOhridTetovo);
