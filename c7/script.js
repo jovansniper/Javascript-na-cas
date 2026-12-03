@@ -68,7 +68,7 @@ kopceReset.addEventListener("click", () => {
   brojac.textContent = broj;
 });
 
-const detail = document.getElementById("detail");
+/*const detail = document.getElementById("detail");
 const kopceDetail = document.getElementById("kopceDetail");
 
 kopceDetail.addEventListener("click", () => {
@@ -81,4 +81,20 @@ kopceDetail.addEventListener("click", () => {
   }
   console.log(detail.hidden);
   kopceDetail.setAttribute("aria-expanded", String(!detail.hidden));
+});*/
+const detail = document.getElementById("detail");
+const kopceDetail = document.getElementById("kopceDetail");
+kopceDetail.addEventListener("click", () => {
+  const Hidden = detail.classList.contains("hide");
+  if (Hidden) {
+    detail.classList.remove("hide");
+    detail.classList.add("show");
+    kopceDetail.textContent = "skrij objasnuvanje";
+    kopceDetail.setAttribute("aria-expanded", "true");
+  } else {
+    detail.classList.remove("show");
+    detail.classList.add("hide");
+    kopceDetail.textContent = "Prikazi objasnuvanje";
+    kopceDetail.setAttribute("aria-expanded", "false");
+  }
 });

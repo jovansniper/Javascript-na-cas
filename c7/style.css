@@ -57,3 +57,6 @@ input {
 .hide {
   display: none;
 }
+.show {
+  display: block;
+}
